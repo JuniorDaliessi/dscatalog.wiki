@@ -290,15 +290,37 @@ Response: 204 No Content
 
 # **Camada de acesso a dados (Repository)**
 
-## **CategoryRepository**
+## **Classe `CategoryRepository`**
 
-A classe `CategoryRepository` é uma interface que estende a interface `JpaRepository` do Spring Data JPA, que oferece um conjunto de métodos padrão para realizar operações básicas de acesso a dados, como criar, ler, atualizar e excluir (CRUD) entidades no banco de dados.
+> A classe `CategoryRepository` é responsável por fornecer o acesso aos dados das categorias no banco de dados. Ela utiliza a biblioteca Spring Data JPA para realizar operações de persistência.
 
-A anotação `@Repository` indica que a classe é um componente do Spring e será gerenciada pelo container do Spring, permitindo que ela seja injetada automaticamente em outras classes.
+### Anotações
 
-Além disso, a interface `CategoryRepository` define um método `findAll()` que retorna uma lista com todas as categorias cadastradas no banco de dados.
+> A classe utiliza a seguinte anotação do Spring Framework:
 
-A interface `JpaRepository` espera dois tipos genéricos, sendo o primeiro o tipo da entidade gerenciada pelo repositório (neste caso, a classe `Category`) e o segundo o tipo do identificador da entidade (neste caso, `Long`). Essa informação é usada pelo Spring Data JPA para gerar automaticamente consultas SQL apropriadas para o banco de dados.
+> - `@Repository`: essa anotação indica que a classe é um componente do Spring que será injetado automaticamente em outras classes que dependem dela.
+
+### Herança
+
+> A classe estende a interface `JpaRepository<Category, Long>`. Essa interface faz parte do Spring Data JPA e fornece métodos prontos para realizar operações de CRUD (create, read, update, delete) no banco de dados para a entidade `Category`. A interface `JpaRepository` é parametrizada com dois tipos: o tipo da entidade (`Category`) e o tipo do identificador da entidade (`Long`).
+
+### Métodos
+
+> A classe `CategoryRepository` herda os métodos da interface `JpaRepository` e também pode definir métodos personalizados, se necessário. Alguns dos métodos fornecidos pela interface `JpaRepository` incluem:
+
+> - `findAll()`: retorna todas as categorias no banco de dados.
+> - `findById(Long id)`: retorna a categoria com o ID fornecido.
+> - `save(Category category)`: salva a categoria no banco de dados.
+> - `delete(Category category)`: exclui a categoria do banco de dados.
+
+> Esses métodos são implementados automaticamente pelo Spring Data JPA, com base nas convenções de nomenclatura e nas anotações presentes na entidade `Category`.
+
+### Conclusão
+
+> A classe `CategoryRepository` é responsável por fornecer o acesso aos dados das categorias no banco de dados. Ela estende a interface `JpaRepository` do Spring Data JPA e fornece métodos para realizar operações de CRUD no banco de dados. Através dessa classe, é possível obter, salvar, atualizar e excluir categorias do banco de dados de forma simples e eficiente.
+
+Exemplo de uso:
+> Ao utilizar a classe `CategoryRepository`, é possível realizar consultas e operações de persistência relacionadas às categorias no banco de dados. Por exemplo, para obter todas as categorias cadastradas no sistema, basta injetar a instância de `CategoryRepository` em outras classes e chamar o método `findAll()`.
 
 
 
