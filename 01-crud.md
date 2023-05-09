@@ -177,7 +177,6 @@ git push origin master
 [Video: back end, front end, padrão camadas, mvc, rest](https://www.youtube.com/watch?v=b8uLFfzcVQ8)
 
 
-[[_TOSP_]]
 * * ### **Controlador REST**
 
   > Na arquitetura REST (Representational State Transfer), que é um estilo de arquitetura para sistemas distribuídos, os recursos são um dos principais conceitos. Recursos são entidades que são identificadas por um URI (Uniform Resource Identifier) e podem ser manipuladas por meio de métodos HTTP, como GET, POST, PUT, DELETE, entre outros.
