@@ -1,5 +1,5 @@
 * [HOME](https://github.com/JuniorDaliessi/dscatalog/wiki)
-<details>* [01-crud](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1)
+* [01-crud](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1)
 * *  [Criar projeto Spring Boot](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#criar-projeto-spring-boot)
 * *  [Criar monorepo Git](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#criar-monorepo-git)
 * *  [Organizar o projeto em camadas Web Service](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#organizar-o-projeto-em-camadas-web-service)
