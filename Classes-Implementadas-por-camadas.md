@@ -130,3 +130,176 @@ Response: 204 No Content
 ```
 
 > Esses são apenas alguns exemplos de como a classe `CategoryResources` pode ser usada. Os endpoints e as respostas podem variar de acordo com as necessidades do projeto.
+
+* ## **Classe ResourceExceptionHandler**
+
+> A classe `ResourceExceptionHandler` é um tratador de exceções que intercepta erros lançados durante o processamento de uma requisição e retorna uma resposta HTTP personalizada.
+
+### Atributos
+
+> A classe não possui atributos.
+
+### Métodos
+
+> A classe possui apenas um método público:
+
+> - `entityNotFound(EntityNotFoundException e, HttpServletRequest request)`: esse método é responsável por tratar exceções do tipo `EntityNotFoundException`, que é lançada quando uma entidade não é encontrada no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto `HttpServletRequest` que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto `StandardError`, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto `ResponseEntity` contendo o objeto `StandardError` no corpo da resposta e o status HTTP 404 (not found).
+
+### Anotações
+
+> A classe utiliza a anotação `@ControllerAdvice`, que indica que ela é um tratador de exceções para todas as classes controladoras do aplicativo.
+
+> O método `entityNotFound` utiliza a anotação `@ExceptionHandler(EntityNotFoundException.class)`, que indica que ele é um tratador de exceções específico para o tipo `EntityNotFoundException`.
+
+### Retorno
+
+> O método `entityNotFound` retorna um objeto `ResponseEntity` com o status HTTP 404 (not found) e o corpo da resposta contendo um objeto `StandardError` com informações sobre o erro.
+
+### Dependências
+
+> A classe depende da classe `EntityNotFoundException` da package `com.devsuperior.backend.services.exceptions` para tratar exceções do tipo `EntityNotFoundException`.
+
+* ## **Classe StandardError**
+
+> A classe `StandardError` é uma classe auxiliar para lidar com exceções nas rotas REST do aplicativo. Ela é utilizada como corpo de resposta quando ocorrem erros nas requisições.
+
+### Atributos
+
+> A classe possui os seguintes atributos:
+
+> - `timestamp`: é um objeto da classe `Instant` que representa o momento em que o erro ocorreu.
+> - `status`: é um número inteiro que representa o status HTTP da resposta. Por exemplo, 404 indica que o recurso não foi encontrado e 500 indica um erro interno no servidor.
+> - `error`: é uma string que representa o tipo de erro que ocorreu. Por exemplo, "Not Found" indica que o recurso não foi encontrado.
+> - `message`: é uma string que representa uma mensagem mais detalhada sobre o erro que ocorreu.
+> - `path`: é uma string que representa o caminho da rota que causou o erro.
+
+### Métodos
+
+> A classe possui os seguintes métodos:
+
+> - `getTimestamp()`: retorna o objeto `Instant` que representa o momento em que o erro ocorreu.
+> - `setTimestamp(Instant timestamp)`: define o objeto `Instant` que representa o momento em que o erro ocorreu.
+> - `getStatus()`: retorna o número inteiro que representa o status HTTP da resposta.
+> - `setStatus(Integer status)`: define o número inteiro que representa o status HTTP da resposta.
+> - `getError()`: retorna a string que representa o tipo de erro que ocorreu.
+> - `setError(String error)`: define a string que representa o tipo de erro que ocorreu.
+> - `getMessage()`: retorna a string que representa uma mensagem mais detalhada sobre o erro que ocorreu.
+> - `setMessage(String message)`: define a string que representa uma mensagem mais detalhada sobre o erro que ocorreu.
+> - `getPath()`: retorna a string que representa o caminho da rota que causou o erro.
+> - `setPath(String path)`: define a string que representa o caminho da rota que causou o erro.
+
+### Construtor
+
+> A classe possui um construtor padrão vazio, que não recebe nenhum argumento.
+
+### Utilização
+
+> A classe é utilizada para encapsular informações sobre erros que ocorrem nas rotas REST do aplicativo. Quando um erro ocorre, um objeto `StandardError` é criado com as informações relevantes sobre o erro e é enviado como resposta ao cliente.
+
+### Exemplo de Uso
+
+> Suponha que um cliente faça uma requisição para a rota `/products` com um ID de categoria inválido. O servidor pode responder com um objeto `StandardError` que contém informações sobre o erro, como o seguinte:
+
+ 
+
+ ```java
+ json
+ {
+   "timestamp": "2023-05-03T18:29:36.210Z",
+   "status": 404,
+   "error": "Not Found",
+   "message": "Category not found",
+   "path": "/products?categoryId=9999"
+ }
+ ```
+
+# **Camada de serviço**
+
+## **Classe `CategoryService`**
+
+> A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo. Ela utiliza a biblioteca Spring Framework para acesso ao banco de dados.
+
+> ### Atributos
+
+> A classe possui um atributo:
+
+> - `repository`: é uma instância da classe `CategoryRepository` injetada automaticamente pelo Spring Framework através da anotação `@Autowired`. Essa classe é responsável por realizar as operações de CRUD (create, read, update, delete) no banco de dados para a entidade `Category`.
+
+> ### Métodos
+
+> A classe possui três métodos públicos:
+
+> - `findAll()`: esse método retorna uma lista de objetos `CategoryDTO` com todas as categorias cadastradas no banco de dados. Ele utiliza a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura. Esse método chama o método `findAll()` da classe `CategoryRepository` para obter uma lista de objetos `Category`. Em seguida, usa uma expressão lambda para converter cada objeto `Category` em um objeto `CategoryDTO`. Por fim, retorna a lista de objetos `CategoryDTO`.
+> - `findById(Long id)`: esse método retorna um objeto `CategoryDTO` correspondente ao id fornecido. Ele utiliza a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura. Esse método chama o método `findById(Long id)` da classe `CategoryRepository`, passando o parâmetro `id`. Em seguida, usa a classe `Optional` para verificar se o objeto `Category` foi encontrado no banco de dados. Se não foi encontrado, lança uma exceção `EntityNotFoundException`. Caso contrário, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
+> - `insert(CategoryDTO dto)`: esse método cria uma nova categoria no banco de dados. Ele instancia um novo objeto `Category`, define o nome da categoria e salva no banco de dados usando o método `save()` da classe `CategoryRepository`. Em seguida, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
+
+> ### Anotações
+
+> A classe utiliza a anotação `@Service` do Spring Framework para indicar que a classe é um componente do Spring que será injetado automaticamente em outras classes que dependem dela.
+
+> Os métodos da classe utilizam a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura no banco de dados.
+
+> A classe depende da classe `CategoryRepository`, que é injetada automaticamente pelo Spring Framework através da anotação `@Autowired`.
+
+> ### Retorno
+
+> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `CategoryDTO`.
+
+> O método `insert(CategoryDTO dto)` retorna o objeto `CategoryDTO` correspondente à categoria criada.
+
+> ## Conclusão
+
+> A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id e criar uma nova categoria. A classe depende da classe `CategoryRepository` para realizar as operações de CRUD no banco de dados. Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `CategoryDTO`, enquanto o método `insert(CategoryDTO dto)` retorna o objeto
+
+ > Exemplo de uso: Ao utilizar a classe CategoryService, é possível obter uma lista com todas as categorias cadastradas no sistema através do método findAll(). Para isso, basta injetar a instância de CategoryService em outras classes e chamar o método desejado. Por exemplo:
+ 
+   ```java
+   @Service
+   public class ProductService {
+   
+   @Autowired
+   private CategoryService categoryService;
+   
+   public List<Product> findByCategoryId(Long categoryId) {
+       List<Category> categories = categoryService.findAll();
+       // Busca produtos do banco de dados a partir do id da categoria
+       // ...
+       }
+   }
+   ```
+
+> Neste exemplo, a classe ProductService utiliza a instância de  CategoryService para obter a lista de todas as categorias cadastradas no sistema.
+
+## **Classe EntityNotFoundException**
+
+> A classe `EntityNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço devido à não existência de uma entidade solicitada.
+
+### Construtor
+
+> A classe possui um único construtor que recebe uma mensagem de erro como parâmetro:
+
+> - `EntityNotFoundException(String msg)`: cria uma nova exceção com a mensagem de erro especificada.
+
+### Herança
+
+> A classe herda da classe `RuntimeException`, que é uma classe de exceção não verificada. Isso significa que o compilador não obriga a lidar com essa exceção (através de uma cláusula try-catch, por exemplo), tornando a classe uma opção conveniente para lançar exceções em serviços.
+
+## Conclusão
+
+> A classe `EntityNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço quando uma entidade solicitada não existe. Isso permite que o serviço notifique o cliente (ou a camada de controle) de que algo deu errado de forma clara e precisa.
+
+# **Camada de acesso a dados (Repository)**
+
+## **CategoryRepository**
+
+A classe `CategoryRepository` é uma interface que estende a interface `JpaRepository` do Spring Data JPA, que oferece um conjunto de métodos padrão para realizar operações básicas de acesso a dados, como criar, ler, atualizar e excluir (CRUD) entidades no banco de dados.
+
+A anotação `@Repository` indica que a classe é um componente do Spring e será gerenciada pelo container do Spring, permitindo que ela seja injetada automaticamente em outras classes.
+
+Além disso, a interface `CategoryRepository` define um método `findAll()` que retorna uma lista com todas as categorias cadastradas no banco de dados.
+
+A interface `JpaRepository` espera dois tipos genéricos, sendo o primeiro o tipo da entidade gerenciada pelo repositório (neste caso, a classe `Category`) e o segundo o tipo do identificador da entidade (neste caso, `Long`). Essa informação é usada pelo Spring Data JPA para gerar automaticamente consultas SQL apropriadas para o banco de dados.
+
+
+
+
