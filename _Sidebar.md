@@ -12,6 +12,7 @@
 *   [Criar web services REST](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#criar-web-services-rest)
 * *  [Parâmetros de rota @PathVariable](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#par%C3%A2metros-de-rota-pathvariable)
 * *  [Parâmetros de requisição @RequestParam](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#par%C3%A2metros-de-requisi%C3%A7%C3%A3o-requestparam)
+* * [Classe ResourceExceptionHandler](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-resourceexceptionhandler)
 * *  [Corpo de requisição @RequestBody](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#corpo-de-requisi%C3%A7%C3%A3o-requestbody)
 * *  [Resposta da requisição ResponseEntity](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#resposta-da-requisi%C3%A7%C3%A3o-responseentity)
 *   [Padrão DTO](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#padr%C3%A3o-dto)
@@ -25,5 +26,12 @@
 ## [Classes Implementadas por camadas](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas)
 * [Comtrolador REST](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#comtrolador-rest)
 * * [Classe CategoryResources](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryresources)
+* * [Classe StandardError](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-standarderror)
+* [Camada de serviço](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#camada-de-servi%C3%A7o)
+* * [Classe CategoryService](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryservice)
+* * [Classe EntityNotFoundException](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-entitynotfoundexception)
+* [Camada de acesso a dados (Repository)](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#camada-de-acesso-a-dados-repository)
+* * [Classe CategoryRepository](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryrepository)
+
 
  
