@@ -23,7 +23,7 @@
 *   [Associações entre entidades (N-N)](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#associa%C3%A7%C3%B5es-entre-entidades-n-n)
 *  [Classes da camada "Comtrolador REST"](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#classes-da-camada-comtrolador-rest)
 ## [Classes Implementadas por camadas](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas)
-[Comtrolador REST](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#comtrolador-rest)
-[Classe CategoryResources](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryresources)
+* [Comtrolador REST](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#comtrolador-rest)
+* * [Classe CategoryResources](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryresources)
 
  
