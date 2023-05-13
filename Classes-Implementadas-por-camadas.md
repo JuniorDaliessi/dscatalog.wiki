@@ -12,11 +12,12 @@
 
 ### Métodos
 
-> A classe possui três métodos públicos:
+> A classe possui Quatro métodos públicos:
 
 > - `findAll()`: esse método responde a uma requisição do tipo GET para a rota `/categories`. Ele utiliza a anotação `@GetMapping` para indicar que responde a esse tipo de requisição. Esse método chama o método `findAll()` da classe `CategoryService` para obter uma lista de objetos `CategoryDTO`. Em seguida, retorna um objeto `ResponseEntity` contendo a lista de objetos `CategoryDTO` no corpo da resposta.
 > - `findById(Long id)`: esse método responde a uma requisição do tipo GET para a rota `/categories/{id}`, onde `{id}` é um parâmetro da rota que representa o id da categoria. Ele utiliza a anotação `@GetMapping` para indicar que responde a esse tipo de requisição e recebe o parâmetro `id` com a anotação `@PathVariable`. Esse método chama o método `findById(Long id)` da classe `CategoryService`, passando o parâmetro `id`. Em seguida, retorna um objeto `ResponseEntity` contendo o objeto `CategoryDTO` no corpo da resposta.
 > - `insert(CategoryDTO dto)`: esse método responde a uma requisição do tipo POST para a rota `/categories`. Ele utiliza a anotação `@PostMapping` para indicar que responde a esse tipo de requisição e recebe um objeto `CategoryDTO` no corpo da requisição com a anotação `@RequestBody`. Esse método chama o método `insert(CategoryDTO dto)` da classe `CategoryService`, passando o objeto `CategoryDTO`. Em seguida, retorna um objeto `ResponseEntity` contendo o objeto `CategoryDTO` inserido no corpo da resposta e um header `Location` com a URL para acessar o objeto inserido.
+> - `update(@PathVariable Long id, @RequestBody CategoryDTO dto)`: Este método responde a uma requisição do tipo PUT para a rota `/categories/{id}`. Ele utiliza a anotação `@PutMapping(value = "/{id}")` para indicar que responde a esse tipo de requisição. A anotação `@PathVariable` vincula o valor id da URL da requisição ao parâmetro Long id do método, e a anotação `@RequestBody` vincula o objeto `CategoryDTO` do corpo da requisição ao parâmetro dto. Este método chama o método `update(id, dto)` da classe `CategoryService`, passando os parâmetros id e dto. Em seguida, retorna um objeto `ResponseEntity` com o objeto `CategoryDTO` atualizado no corpo da resposta usando `ResponseEntity.ok().body(dto)`.
 
 ### Anotações
 
@@ -38,7 +39,7 @@
 
 ### Conclusão
 
-> A classe `CategoryResources` é uma implementação de um Rest Controller para manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias e obter uma categoria específica pelo seu id. A classe depende da classe `CategoryService` para realizar as operações de CRUD no banco de dados.
+> A classe `CategoryResources` é uma implementação de um Rest Controller para manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id, inserir, atualizar e deletar categorias. A classe depende da classe `CategoryService` para realizar as operações de CRUD no banco de dados.
 
 > Exemplo de uso:
 Ao acessar o endpoint "/categories" através de um navegador ou de uma requisição HTTP, será retornado um 
