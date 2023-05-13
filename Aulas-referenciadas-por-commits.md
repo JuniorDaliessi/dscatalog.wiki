@@ -1,4 +1,4 @@
-01-07 Criação do projeto Spring Boot e Salvando o projeto no Github
+### 01-07 Criação do projeto Spring Boot e Salvando o projeto no Github
 * [Backend project created](https://github.com/JuniorDaliessi/dscatalog/commit/52e41982c190c99555a1073a5b02c6cffa107e71)
 
 01-08 Classe Category
