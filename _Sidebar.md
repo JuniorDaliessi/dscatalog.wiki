@@ -22,7 +22,7 @@
 *   [Dados de auditoria](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#dados-de-auditoria)
 *   [Paginação de dados](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#pagina%C3%A7%C3%A3o-de-dados)
 *   [Associações entre entidades (N-N)](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#associa%C3%A7%C3%B5es-entre-entidades-n-n)
-*  [Classes da camada "Comtrolador REST"](https://github.com/JuniorDaliessi/dscatalog/wiki/01-crud_1#classes-da-camada-comtrolador-rest)
+## [Aulas referenciadas por commits](https://github.com/JuniorDaliessi/dscatalog/wiki/Aulas-referenciadas-por-commits)
 ## [Classes Implementadas por camadas](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas)
 * [Comtrolador REST](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#comtrolador-rest)
 * * [Classe CategoryResources](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryresources)
