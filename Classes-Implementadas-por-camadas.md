@@ -12,26 +12,25 @@
 
 ### Métodos
 
-> A classe possui Quatro métodos públicos:
+> A classe possui quatro métodos públicos:
 
 > - `findAll()`: esse método responde a uma requisição do tipo GET para a rota `/categories`. Ele utiliza a anotação `@GetMapping` para indicar que responde a esse tipo de requisição. Esse método chama o método `findAll()` da classe `CategoryService` para obter uma lista de objetos `CategoryDTO`. Em seguida, retorna um objeto `ResponseEntity` contendo a lista de objetos `CategoryDTO` no corpo da resposta.
 > - `findById(Long id)`: esse método responde a uma requisição do tipo GET para a rota `/categories/{id}`, onde `{id}` é um parâmetro da rota que representa o id da categoria. Ele utiliza a anotação `@GetMapping` para indicar que responde a esse tipo de requisição e recebe o parâmetro `id` com a anotação `@PathVariable`. Esse método chama o método `findById(Long id)` da classe `CategoryService`, passando o parâmetro `id`. Em seguida, retorna um objeto `ResponseEntity` contendo o objeto `CategoryDTO` no corpo da resposta.
 > - `insert(CategoryDTO dto)`: esse método responde a uma requisição do tipo POST para a rota `/categories`. Ele utiliza a anotação `@PostMapping` para indicar que responde a esse tipo de requisição e recebe um objeto `CategoryDTO` no corpo da requisição com a anotação `@RequestBody`. Esse método chama o método `insert(CategoryDTO dto)` da classe `CategoryService`, passando o objeto `CategoryDTO`. Em seguida, retorna um objeto `ResponseEntity` contendo o objeto `CategoryDTO` inserido no corpo da resposta e um header `Location` com a URL para acessar o objeto inserido.
-> - `update(@PathVariable Long id, @RequestBody CategoryDTO dto)`: Este método responde a uma requisição do tipo PUT para a rota `/categories/{id}`. Ele utiliza a anotação `@PutMapping(value = "/{id}")` para indicar que responde a esse tipo de requisição. A anotação `@PathVariable` vincula o valor id da URL da requisição ao parâmetro Long id do método, e a anotação `@RequestBody` vincula o objeto `CategoryDTO` do corpo da requisição ao parâmetro dto. Este método chama o método `update(id, dto)` da classe `CategoryService`, passando os parâmetros id e dto. Em seguida, retorna um objeto `ResponseEntity` com o objeto `CategoryDTO` atualizado no corpo da resposta usando `ResponseEntity.ok().body(dto)`.
+> - `update(@PathVariable Long id, @RequestBody CategoryDTO dto)`: esse método responde a uma requisição do tipo PUT para a rota `/categories/{id}`, onde `{id}` é um parâmetro da rota que representa o id da categoria. Ele utiliza a anotação `@PutMapping` para indicar que responde a esse tipo de requisição e recebe o parâmetro `id` com a anotação `@PathVariable` e o objeto `CategoryDTO` no corpo da requisição com a anotação `@RequestBody`. Esse método chama o método `update(Long id, CategoryDTO dto)` da classe `CategoryService`, passando o parâmetro `id` e o objeto `CategoryDTO`. Em seguida, retorna um objeto `ResponseEntity` contendo o objeto `CategoryDTO` atualizado no corpo da resposta.
 
 ### Anotações
 
-> A classe utiliza três anotações do Spring Framework:
+> A classe utiliza quatro anotações do Spring Framework:
 
 > - `@RestController`: essa anotação indica que a classe é um Rest Controller, ou seja, um controlador de rotas REST.
 > - `@RequestMapping(value = "/categories")`: essa anotação indica o caminho da rota principal do recurso, que é `/categories`.
 > - `@Autowired`: essa anotação é utilizada para injetar a dependência da classe `CategoryService`.
-
-> Além dessas anotações, cada método utiliza a anotação `@GetMapping` ou `@PostMapping` para indicar que responde a uma requisição do tipo GET ou POST.
+> - `@GetMapping`, `@PostMapping` e `@PutMapping`: essas anotações são utilizadas para indicar que os métodos respondem a requisições do tipo GET, POST e PUT, respectivamente.
 
 ### Retorno
 
-> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `ResponseEntity` com o status HTTP 200 (ok) e o corpo da resposta contendo a lista de objetos `CategoryDTO` ou o objeto `CategoryDTO` correspondente ao id fornecido. O método `insert(CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 201 (created) e o objeto `CategoryDTO` inserido no corpo
+> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `ResponseEntity` com o status HTTP 200 (ok) e o corpo da resposta contendo a lista de objetos `CategoryDTO` ou o objeto `CategoryDTO` correspondente ao id fornecido. O método `insert(CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 201 (created) e o objeto `CategoryDTO` inserido no corpo da resposta e um header `Location` com a URL para acessar o objeto inserido. O método `update(@PathVariable Long id, @RequestBody CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 200 (ok) e o objeto `CategoryDTO` atualizado no corpo da resposta.
 
 ### Dependências
 
