@@ -253,23 +253,38 @@ Response: 204 No Content
 > A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id e criar uma nova categoria. A classe depende da classe `CategoryRepository` para realizar as operações de CRUD no banco de dados. Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `CategoryDTO`, enquanto o método `insert(CategoryDTO dto)` retorna o objeto
 
  > Exemplo de uso: Ao utilizar a classe CategoryService, é possível obter uma lista com todas as categorias cadastradas no sistema através do método findAll(). Para isso, basta injetar a instância de CategoryService em outras classes e chamar o método desejado. Por exemplo:
- 
-   ```java
-   @Service
-   public class ProductService {
-   
-   @Autowired
-   private CategoryService categoryService;
-   
-   public List<Product> findByCategoryId(Long categoryId) {
-       List<Category> categories = categoryService.findAll();
-       // Busca produtos do banco de dados a partir do id da categoria
-       // ...
-       }
-   }
-   ```
 
-> Neste exemplo, a classe ProductService utiliza a instância de  CategoryService para obter a lista de todas as categorias cadastradas no sistema.
+```java
+@Autowired
+private CategoryService categoryService;
+
+@GetMapping
+public ResponseEntity<List<CategoryDTO>> findAll() {
+    List<CategoryDTO> list = categoryService.findAll();
+    return ResponseEntity.ok().body(list);
+}
+
+@GetMapping(value = "/{id}")
+public ResponseEntity<CategoryDTO> findById(@PathVariable Long id) {
+    CategoryDTO dto = categoryService.findById(id);
+    return ResponseEntity.ok().body(dto);
+}
+
+@PostMapping
+public ResponseEntity<CategoryDTO> insert(@RequestBody CategoryDTO dto) {
+    dto = categoryService.insert(dto);
+    URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(dto.getId()).toUri();
+    return ResponseEntity.created(uri).body(dto);
+}
+
+@PutMapping(value = "/{id}")
+public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody CategoryDTO dto) {
+    dto = categoryService.update(id, dto);
+    return ResponseEntity.ok().body(dto);
+}
+
+```
+ 
 
 ## **Classe EntityNotFoundException**
 
