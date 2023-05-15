@@ -30,7 +30,7 @@
 * * [Classe StandardError](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-standarderror)
 * [Camada de serviço](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#camada-de-servi%C3%A7o)
 * * [Classe CategoryService](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryservice)
-* * [Classe EntityNotFoundException](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-entitynotfoundexception)
+* * [Classe ResourceNotFoundException](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-resourcenotfoundexception)
 * [Camada de acesso a dados (Repository)](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#camada-de-acesso-a-dados-repository)
 * * [Classe CategoryRepository](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryrepository)
 
