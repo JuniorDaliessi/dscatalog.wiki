@@ -291,15 +291,15 @@ public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody Ca
 ```
  
 
-## **Classe EntityNotFoundException**
+## **Classe ResourceNotFoundException**
 
-> A classe `EntityNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço devido à não existência de uma entidade solicitada.
+> A classe `ResourceNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço quando um recurso solicitado não é encontrado.
 
 ### Construtor
 
 > A classe possui um único construtor que recebe uma mensagem de erro como parâmetro:
 
-> - `EntityNotFoundException(String msg)`: cria uma nova exceção com a mensagem de erro especificada.
+> - `ResourceNotFoundException(String msg)`: cria uma nova exceção com a mensagem de erro especificada.
 
 ### Herança
 
@@ -307,7 +307,7 @@ public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody Ca
 
 ## Conclusão
 
-> A classe `EntityNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço quando uma entidade solicitada não existe. Isso permite que o serviço notifique o cliente (ou a camada de controle) de que algo deu errado de forma clara e precisa.
+> A classe `ResourceNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço quando um recurso solicitado não é encontrado. Isso permite que o serviço notifique o cliente (ou a camada de controle) de que algo deu errado de forma clara e precisa.
 
 # **Camada de acesso a dados (Repository)**
 
