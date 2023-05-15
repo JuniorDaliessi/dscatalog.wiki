@@ -206,6 +206,8 @@ A classe depende da classe ResourceNotFoundException da package com.devsuperior.
  }
  ```
 
+GitHub Copilot: Abaixo está a documentação atualizada para a classe `CategoryService`:
+
 # **Camada de serviço**
 
 ## **Classe `CategoryService`**
@@ -220,11 +222,12 @@ A classe depende da classe ResourceNotFoundException da package com.devsuperior.
 
 > ### Métodos
 
-> A classe possui três métodos públicos:
+> A classe possui quatro métodos públicos:
 
 > - `findAll()`: esse método retorna uma lista de objetos `CategoryDTO` com todas as categorias cadastradas no banco de dados. Ele utiliza a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura. Esse método chama o método `findAll()` da classe `CategoryRepository` para obter uma lista de objetos `Category`. Em seguida, usa uma expressão lambda para converter cada objeto `Category` em um objeto `CategoryDTO`. Por fim, retorna a lista de objetos `CategoryDTO`.
-> - `findById(Long id)`: esse método retorna um objeto `CategoryDTO` correspondente ao id fornecido. Ele utiliza a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura. Esse método chama o método `findById(Long id)` da classe `CategoryRepository`, passando o parâmetro `id`. Em seguida, usa a classe `Optional` para verificar se o objeto `Category` foi encontrado no banco de dados. Se não foi encontrado, lança uma exceção `EntityNotFoundException`. Caso contrário, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
+> - `findById(Long id)`: esse método retorna um objeto `CategoryDTO` correspondente ao id fornecido. Ele utiliza a anotação `@Transactional(readOnly = true)` para indicar que a operação é somente leitura. Esse método chama o método `findById(Long id)` da classe `CategoryRepository`, passando o parâmetro `id`. Em seguida, usa a classe `Optional` para verificar se o objeto `Category` foi encontrado no banco de dados. Se não foi encontrado, lança uma exceção `ResourceNotFoundException`. Caso contrário, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
 > - `insert(CategoryDTO dto)`: esse método cria uma nova categoria no banco de dados. Ele instancia um novo objeto `Category`, define o nome da categoria e salva no banco de dados usando o método `save()` da classe `CategoryRepository`. Em seguida, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
+> - `update(Long id, CategoryDTO dto)`: esse método atualiza uma categoria existente no banco de dados. Ele utiliza a anotação `@Transactional` para indicar que a operação é transacional. O método chama o método `getReferenceById(Long id)` da classe `CategoryRepository` para obter uma referência ao objeto `Category` a ser atualizado. Em seguida, define o nome da categoria com o valor do atributo `name` do objeto `CategoryDTO` passado como parâmetro e salva no banco de dados usando o método `save()` da classe `CategoryRepository`. Por fim, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
 
 > ### Anotações
 
@@ -236,15 +239,19 @@ A classe depende da classe ResourceNotFoundException da package com.devsuperior.
 
 > ### Retorno
 
-> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `CategoryDTO`.
+> Os métodos `findAll()`, `findById(Long id)`, `insert(CategoryDTO dto)` e `update(Long id, CategoryDTO dto)` da classe retornam objetos `CategoryDTO`.
 
-> O método `insert(CategoryDTO dto)` retorna o objeto `CategoryDTO` correspondente à categoria criada.
+> ## Exceções
+
+> A classe lança a exceção `ResourceNotFoundException` quando uma categoria não é encontrada no banco de dados.
 
 > ## Conclusão
 
-> A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id e criar uma nova categoria. A classe depende da classe `CategoryRepository` para realizar as operações de CRUD no banco de dados. Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `CategoryDTO`, enquanto o método `insert(CategoryDTO dto)` retorna o objeto
+> A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id, criar uma nova categoria e atualizar uma categoria existente. A classe depende da classe `CategoryRepository` para realizar as operações de CRUD no banco de dados. Os métodos `findAll()`, `findById(Long id)`, `insert(CategoryDTO dto)` e `update(Long id, CategoryDTO dto)` da classe retornam objetos `CategoryDTO`.
 
- > Exemplo de uso: Ao utilizar a classe CategoryService, é possível obter uma lista com todas as categorias cadastradas no sistema através do método findAll(). Para isso, basta injetar a instância de CategoryService em outras classes e chamar o método desejado. Por exemplo:
+> ## Exemplo de uso
+
+> Ao utilizar a classe `CategoryService`, é possível obter uma lista com todas as categorias cadastradas no sistema através do método `findAll()`. Para isso, basta injetar a instância de `CategoryService` em outras classes e chamar o método desejado. Por exemplo:
 
 ```java
 @Autowired
@@ -274,7 +281,6 @@ public ResponseEntity<CategoryDTO> update(@PathVariable Long id, @RequestBody Ca
     dto = categoryService.update(id, dto);
     return ResponseEntity.ok().body(dto);
 }
-
 ```
  
 
