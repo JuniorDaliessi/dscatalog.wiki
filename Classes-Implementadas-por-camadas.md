@@ -1,6 +1,6 @@
 # Comtrolador REST 
 
-## Classe CategoryResources
+* ## Classe CategoryResources
 
 > A classe `CategoryResources` é um Rest Controller que implementa as rotas REST para manipulação de dados referentes às categorias de um aplicativo. Ela utiliza a biblioteca Spring Framework para gerenciamento de requisições HTTP.
 
