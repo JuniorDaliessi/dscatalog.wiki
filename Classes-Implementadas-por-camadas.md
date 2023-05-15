@@ -131,26 +131,33 @@ Response: 204 No Content
 
 > Esses são apenas alguns exemplos de como a classe `CategoryResources` pode ser usada. Os endpoints e as respostas podem variar de acordo com as necessidades do projeto.
 
-Classe ResourceExceptionHandler
-A classe ResourceExceptionHandler é um tratador de exceções que intercepta erros lançados durante o processamento de uma requisição e retorna uma resposta HTTP personalizada.
+* ## **Classe ResourceExceptionHandler**
 
-Atributos
-A classe não possui atributos.
+> A classe `ResourceExceptionHandler` é um tratador de exceções que intercepta erros lançados durante o processamento de uma requisição e retorna uma resposta HTTP personalizada.
 
-Métodos
-A classe possui apenas um método público:
+### Atributos
 
-entityNotFound(ResourceNotFoundException e, HttpServletRequest request): esse método é responsável por tratar exceções do tipo ResourceNotFoundException, que é lançada quando um recurso não é encontrado no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto HttpServletRequest que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto StandardError, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto ResponseEntity contendo o objeto StandardError no corpo da resposta e o status HTTP 404 (not found).
-Anotações
-A classe utiliza a anotação @ControllerAdvice, que indica que ela é um tratador de exceções para todas as classes controladoras do aplicativo.
+> A classe não possui atributos.
 
-O método entityNotFound utiliza a anotação @ExceptionHandler(ResourceNotFoundException.class), que indica que ele é um tratador de exceções específico para o tipo ResourceNotFoundException.
+### Métodos
 
-Retorno
-O método entityNotFound retorna um objeto ResponseEntity com o status HTTP 404 (not found) e o corpo da resposta contendo um objeto StandardError com informações sobre o erro.
+> A classe possui apenas um método público:
 
-Dependências
-A classe depende da classe ResourceNotFoundException da package com.devsuperior.backend.services.exceptions para tratar exceções do tipo ResourceNotFoundException.
+> - `entityNotFound(ResourceNotFoundException e, HttpServletRequest request)`: esse método é responsável por tratar exceções do tipo `ResourceNotFoundException`, que é lançada quando um recurso não é encontrado no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto `HttpServletRequest` que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto `StandardError`, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto `ResponseEntity` contendo o objeto `StandardError` no corpo da resposta e o status HTTP 404 (not found).
+
+### Anotações
+
+> A classe utiliza a anotação `@ControllerAdvice`, que indica que ela é um tratador de exceções para todas as classes controladoras do aplicativo.
+
+> O método `entityNotFound` utiliza a anotação `@ExceptionHandler(ResourceNotFoundException.class)`, que indica que ele é um tratador de exceções específico para o tipo `ResourceNotFoundException`.
+
+### Retorno
+
+> O método `entityNotFound` retorna um objeto `ResponseEntity` com o status HTTP 404 (not found) e o corpo da resposta contendo um objeto `StandardError` com informações sobre o erro.
+
+### Dependências
+
+> A classe depende da classe `ResourceNotFoundException` da package `com.devsuperior.backend.services.exceptions` para tratar exceções do tipo `ResourceNotFoundException`.
 
 * ## **Classe StandardError**
 
