@@ -217,7 +217,7 @@ GitHub Copilot: Abaixo está a documentação atualizada para a classe `Category
 
 # **Camada de serviço**
 
-##*  **Classe `CategoryService`**
+## *  **Classe `CategoryService`**
 
 > A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo. Ela utiliza a biblioteca Spring Framework para acesso ao banco de dados.
 
