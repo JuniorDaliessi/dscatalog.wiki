@@ -25,6 +25,7 @@
 ## [Aulas referenciadas por commits](https://github.com/JuniorDaliessi/dscatalog/wiki/Aulas-referenciadas-por-commits)
 * [01-Crud](https://github.com/JuniorDaliessi/dscatalog/wiki/Aulas-referenciadas-por-commits#01-crud)
 ## [Classes Implementadas por camadas](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas)
+[Javadoc](https://juniordaliessi.github.io/Doc-DsCatalog/)
 * [Comtrolador REST](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#comtrolador-rest)
 * * [Classe CategoryResources](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-categoryresources)
 * * [Classe StandardError](https://github.com/JuniorDaliessi/dscatalog/wiki/Classes-Implementadas-por-camadas#classe-standarderror)
