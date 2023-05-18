@@ -142,9 +142,10 @@ Response: 204 No Content
 
 ### Métodos
 
-> A classe possui apenas um método público:
+> A classe possui dois métodos público:
 
-> - `entityNotFound(ResourceNotFoundException e, HttpServletRequest request)`: esse método é responsável por tratar exceções do tipo `ResourceNotFoundException`, que é lançada quando um recurso não é encontrado no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto `HttpServletRequest` que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto `StandardError`, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto `ResponseEntity` contendo o objeto `StandardError` no corpo da resposta e o status HTTP 404 (not found).
+> - `entityNotFound(ResourceNotFoundException` e, `HttpServletRequest request)`: esse método é responsável por tratar exceções do tipo `ResourceNotFoundException`, que é lançada quando um recurso não é encontrado no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto `HttpServletRequest` que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto `StandardError`, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto `ResponseEntity` contendo o objeto `StandardError` no corpo da resposta e o status HTTP 404 (not found).
+> - `database(DatabaseExeption` e, `HttpServletRequest request)`: esse método é responsável por tratar exceções do tipo `DatabaseExeption`, que é lançada quando ocorre um erro no banco de dados. Ele recebe como parâmetro a exceção lançada e o objeto `HttpServletRequest` que contém informações sobre a requisição que causou o erro. Em seguida, cria um objeto `StandardError`, preenchendo-o com informações sobre o erro, como data e hora, status HTTP, mensagem de erro e caminho da requisição. Por fim, retorna um objeto `ResponseEntity` contendo o objeto `StandardError` no corpo da resposta e o status HTTP 400 (bad request).
 
 ### Anotações
 
@@ -152,13 +153,15 @@ Response: 204 No Content
 
 > O método `entityNotFound` utiliza a anotação `@ExceptionHandler(ResourceNotFoundException.class)`, que indica que ele é um tratador de exceções específico para o tipo `ResourceNotFoundException`.
 
+> O método database utiliza a anotação `@ExceptionHandler(DatabaseExeption.class)`, que indica que ele é um tratador de exceções específico para o tipo `DatabaseExeption`.
+
 ### Retorno
 
-> O método `entityNotFound` retorna um objeto `ResponseEntity` com o status HTTP 404 (not found) e o corpo da resposta contendo um objeto `StandardError` com informações sobre o erro.
+> Os métodos `entityNotFound` e database retornam um objeto `ResponseEntity` com o status HTTP e o corpo da resposta contendo um objeto `StandardError` com informações sobre o erro.
 
 ### Dependências
 
-> A classe depende da classe `ResourceNotFoundException` da package `com.devsuperior.backend.services.exceptions` para tratar exceções do tipo `ResourceNotFoundException`.
+> A classe depende das classes `ResourceNotFoundException` e `DatabaseExeption` da `package com.devsuperior.backend.services.exceptions` para tratar exceções do tipo `ResourceNotFoundException` e `DatabaseExeption`, respectivamente.
 
 * ## **Classe StandardError**
 
