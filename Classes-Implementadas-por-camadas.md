@@ -225,13 +225,13 @@ GitHub Copilot: Abaixo está a documentação atualizada para a classe `Category
 
 > A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo. Ela utiliza a biblioteca Spring Framework para acesso ao banco de dados.
 
-> ### Atributos
+### Atributos
 
 > A classe possui um atributo:
 
 > - `repository`: é uma instância da classe `CategoryRepository` injetada automaticamente pelo Spring Framework através da anotação `@Autowired`. Essa classe é responsável por realizar as operações de CRUD (create, read, update, delete) no banco de dados para a entidade `Category`.
 
-> ### Métodos
+### Métodos
 
 > A classe possui quatro métodos públicos:
 
@@ -241,7 +241,7 @@ GitHub Copilot: Abaixo está a documentação atualizada para a classe `Category
 > - `update(Long id, CategoryDTO dto)`: esse método atualiza uma categoria existente no banco de dados. Ele utiliza a anotação `@Transactional` para indicar que a operação é transacional. O método chama o método `getReferenceById(Long id)` da classe `CategoryRepository` para obter uma referência ao objeto `Category` a ser atualizado. Em seguida, define o nome da categoria com o valor do atributo `name` do objeto `CategoryDTO` passado como parâmetro e salva no banco de dados usando o método `save()` da classe `CategoryRepository`. Por fim, converte o objeto `Category` em um objeto `CategoryDTO` e retorna o objeto `CategoryDTO`.
 > - `delete(Long id)`: esse método deleta uma categoria do banco de dados. Ele não utiliza a anotação `@Transactional`, pois a operação de exclusão não precisa ser transacional. O método recebe o parâmetro id que representa o id da categoria a ser deletada e chama o método `delete(Long id)` da classe `CategoryRepository`, passando o parâmetro id. O método chama o método `delete(Long id)` da classe `CategoryRepository`, passando o parâmetro id.
 
-> ### Anotações
+### Anotações
 
 > A classe utiliza a anotação `@Service` do Spring Framework para indicar que a classe é um componente do Spring que será injetado automaticamente em outras classes que dependem dela.
 
@@ -249,19 +249,19 @@ GitHub Copilot: Abaixo está a documentação atualizada para a classe `Category
 
 > A classe depende da classe `CategoryRepository`, que é injetada automaticamente pelo Spring Framework através da anotação `@Autowired`.
 
-> ### Retorno
+### Retorno
 
 > Os métodos `findAll()`, `findById(Long id)`, `insert(CategoryDTO dto)`, `update(Long id, CategoryDTO dto)` e `delete(Long id)` da classe retornam objetos `CategoryDTO`.
 
-> ## Exceções
+### Exceções
 
 > A classe lança a exceção `ResourceNotFoundException` quando uma categoria não é encontrada no banco de dados.
 
-> ## Conclusão
+### Conclusão
 
 > A classe `CategoryService` é responsável por implementar a lógica de negócio para a manipulação de dados de categoria de um aplicativo utilizando a biblioteca Spring Framework. Ela possui métodos para obter a lista de todas as categorias, obter uma categoria específica pelo seu id, criar uma nova categoria, atualizar uma categoria existente e deletar uma categoria. A classe depende da classe `CategoryRepository` para realizar as operações de CRUD no banco de dados. Os métodos `findAll()`, `findById(Long id)`, `insert(CategoryDTO dto)`, `update(Long id`, `CategoryDTO dto)` e `delete(Long id)` da classe retornam objetos `CategoryDTO`.
 
-> ## Exemplo de uso
+### Exemplo de uso
 
 > Ao utilizar a classe `CategoryService`, é possível obter uma lista com todas as categorias cadastradas no sistema através do método `findAll()`. Para isso, basta injetar a instância de `CategoryService` em outras classes e chamar o método desejado. Por exemplo:
 
