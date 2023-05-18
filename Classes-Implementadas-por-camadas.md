@@ -22,16 +22,16 @@
 
 ### Anotações
 
-> A classe utiliza quatro anotações do Spring Framework:
+> A classe utiliza cinco anotações do Spring Framework:
 
-> - `@RestController`: essa anotação indica que a classe é um Rest Controller, ou seja, um controlador de rotas REST.
-> - `@RequestMapping(value = "/categories")`: essa anotação indica o caminho da rota principal do recurso, que é `/categories`.
-> - `@Autowired`: essa anotação é utilizada para injetar a dependência da classe `CategoryService`.
-> - `@GetMapping`, `@PostMapping` e `@PutMapping`: essas anotações são utilizadas para indicar que os métodos respondem a requisições do tipo GET, POST e PUT, respectivamente.
+> * `@RestController`: essa anotação indica que a classe é um Rest Controller, ou seja, um controlador de rotas REST.
+> * `@RequestMapping(value = "/categories")`: essa anotação indica o caminho da rota principal do recurso, que é `/categories`.
+> * `@Autowired`: essa anotação é utilizada para injetar a dependência da classe `CategoryService`.
+> * `@GetMapping`, `@PostMapping`, `@PutMapping` e `@DeleteMapping`: essas anotações são utilizadas para indicar que os métodos respondem a requisições do tipo GET, POST, PUT e DELETE, respectivamente.
 
 ### Retorno
 
-> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `ResponseEntity` com o status HTTP 200 (ok) e o corpo da resposta contendo a lista de objetos `CategoryDTO` ou o objeto `CategoryDTO` correspondente ao id fornecido. O método `insert(CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 201 (created) e o objeto `CategoryDTO` inserido no corpo da resposta e um header `Location` com a URL para acessar o objeto inserido. O método `update(@PathVariable Long id, @RequestBody CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 200 (ok) e o objeto `CategoryDTO` atualizado no corpo da resposta.
+> Os métodos `findAll()` e `findById(Long id)` da classe retornam objetos `ResponseEntity` com o status HTTP 200 (ok) e o corpo da resposta contendo a lista de objetos `CategoryDTO` ou o objeto `CategoryDTO` correspondente ao id fornecido. O método `insert(CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 201 (created) e o objeto `CategoryDTO` inserido no corpo da resposta e um header Location com a URL para acessar o objeto inserido. O método `update(@PathVariable Long id, @RequestBody CategoryDTO dto)` retorna um objeto `ResponseEntity` com o status HTTP 200 (ok) e o objeto `CategoryDTO` atualizado no corpo da resposta. O método `delete(@PathVariable Long id)` retorna um objeto `ResponseEntity` com o status HTTP 204 (no content) e sem corpo da resposta.
 
 ### Dependências
 
