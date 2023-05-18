@@ -243,15 +243,15 @@ GitHub Copilot: Abaixo está a documentação atualizada para a classe `Category
 
 > ### Anotações
 
-> A classe utiliza a anotação @Service do Spring Framework para indicar que a classe é um componente do Spring que será injetado automaticamente em outras classes que dependem dela.
+> A classe utiliza a anotação `@Service` do Spring Framework para indicar que a classe é um componente do Spring que será injetado automaticamente em outras classes que dependem dela.
 
-> Os métodos da classe utilizam a anotação @Transactional(readOnly = true) ou @Transactional para indicar que a operação é somente leitura ou transacional no banco de dados.
+> Os métodos da classe utilizam a anotação `@Transactional(readOnly = true)` ou `@Transactiona`l para indicar que a operação é somente leitura ou transacional no banco de dados.
 
-> A classe depende da classe CategoryRepository, que é injetada automaticamente pelo Spring Framework através da anotação @Autowired.
+> A classe depende da classe `CategoryRepository`, que é injetada automaticamente pelo Spring Framework através da anotação `@Autowired`.
 
 > ### Retorno
 
-> Os métodos findAll(), findById(Long id), insert(CategoryDTO dto), update(Long id, CategoryDTO dto) e delete(Long id) da classe retornam objetos CategoryDTO.
+> Os métodos `findAll()`, `findById(Long id)`, `insert(CategoryDTO dto)`, `update(Long id, CategoryDTO dto)` e `delete(Long id)` da classe retornam objetos `CategoryDTO`.
 
 > ## Exceções
 
@@ -321,6 +321,23 @@ public ResponseEntity<Void> delete(@PathVariable Long id) {
 ## Conclusão
 
 > A classe `ResourceNotFoundException` é uma exceção personalizada que pode ser lançada por um serviço quando um recurso solicitado não é encontrado. Isso permite que o serviço notifique o cliente (ou a camada de controle) de que algo deu errado de forma clara e precisa.
+
+## **Classe `DatabaseExeption`**
+
+> A classe `DatabaseExeption` é uma exceção personalizada que pode ser lançada por um serviço quando ocorre um erro no banco de dados.
+
+### Construtor
+
+> A classe possui um único construtor que recebe uma mensagem de erro como parâmetro:
+> * `DatabaseExeption(String msg)`: cria uma nova exceção com a mensagem de erro especificada.
+
+### Herança
+
+> A classe herda da classe `RuntimeException`, que é uma classe de exceção não verificada. Isso significa que o compilador não obriga a lidar com essa exceção (através de uma cláusula `try-catch`, por exemplo), tornando a classe uma opção conveniente para lançar exceções em serviços.
+
+### Conclusão
+
+> A classe `DatabaseExeption` é uma exceção personalizada que pode ser lançada por um serviço quando ocorre um erro no banco de dados. Isso permite que o serviço notifique o cliente (ou a camada de controle) de que algo deu errado de forma clara e precisa.
 
 # **Camada de acesso a dados (Repository)**
 
