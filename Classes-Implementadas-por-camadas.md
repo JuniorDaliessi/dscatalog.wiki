@@ -1,39 +1,39 @@
 * ## Category
 
-> A classe Category representa a entidade Category no banco de dados. Ela possui atributos que representam as colunas da tabela tb_category e métodos para acessar e manipular esses atributos. A classe utiliza as anotações do Jakarta Persistence para mapear a classe como uma entidade e as colunas como atributos. A classe possui um construtor padrão e um construtor com argumentos para facilitar a criação de objetos. Além disso, a classe possui métodos getters e setters para acessar e modificar os atributos, e métodos com as anotações @PrePersist e @PreUpdate para definir a data de criação e atualização da categoria.
+> A classe `Category` representa a entidade Category no banco de dados. Ela possui atributos que representam as colunas da tabela `tb_category` e métodos para acessar e manipular esses atributos. A classe utiliza as anotações do `Jakarta Persistence` para mapear a classe como uma entidade e as colunas como atributos. A classe possui um construtor padrão e um construtor com argumentos para facilitar a criação de objetos. Além disso, a classe possui métodos getters e setters para acessar e modificar os atributos, e métodos com as anotações `@PrePersist` e `@PreUpdate` para definir a data de criação e atualização da categoria.
 
 ### Atributos
 
-> * id: identificador único da categoria.
-> * name: nome da categoria.
-> * createdAt: data de criação da categoria.
-> * updatedAt: data de atualização da categoria.
+> * `id`: identificador único da categoria.
+> * `name`: nome da categoria.
+> * `createdAt`: data de criação da categoria.
+> * `updatedAt`: data de atualização da categoria.
 
 ### Métodos:
 
-> * getId(): retorna o identificador único da categoria.
-> * setId(Long id): define o identificador único da categoria.
-> * getName(): retorna o nome da categoria.
-> * setName(String name): define o nome da categoria.
-> * getCreatedAt(): retorna a data de criação da categoria.
-> * prePersist(): método executado antes de persistir os dados no banco de dados para definir a data de criação da categoria.
-> * getUpdatedAt(): retorna a data de atualização da categoria.
-> * preUpdate(): método executado antes de atualizar os dados no banco de dados para definir a data de atualização da categoria.
+> * `getId()`: retorna o identificador único da categoria.
+> * `setId(Long id)`: define o identificador único da categoria.
+> * `getName()`: retorna o nome da categoria.
+> * `setName(String name)`: define o nome da categoria.
+> * `getCreatedAt()`: retorna a data de criação da categoria.
+> * `prePersist()`: método executado antes de persistir os dados no banco de dados para definir a data de criação da categoria.
+> * `getUpdatedAt()`: retorna a data de atualização da categoria.
+> * `preUpdate()`: método executado antes de atualizar os dados no banco de dados para definir a data de atualização da categoria.
 
 ### Anotações do Jakarta Persistence:
 
-> * @Entity: indica que a classe é uma entidade.
-> * @Table(name = "tb_category"): indica que a classe é uma tabela com o nome "tb_category".
-> * @Id: indica que o atributo é uma chave primária.
-> * @GeneratedValue(strategy = GenerationType.IDENTITY): indica que o atributo é auto incrementado.
-> * @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE"): indica que o atributo é uma coluna do banco de dados.
+> * `@Entity`: indica que a classe é uma entidade.
+> * `@Table(name = "tb_category")`: indica que a classe é uma tabela com o nome "tb_category".
+> * `@Id`: indica que o atributo é uma chave primária.
+> * `@GeneratedValue(strategy = GenerationType.IDENTITY)`: indica que o atributo é auto incrementado.
+> * `@Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")`: indica que o atributo é uma coluna do banco de dados.
 
 ### Dependências
-* A classe Category não possui dependências externas.
+* A classe `Category` não possui dependências externas.
 
 ### Conclusão
 
-> A classe `Category` representa uma entidade de categoria no banco de dados. Ela possui os atributos id, name, createdAt e updatedAt, e métodos para acessar e definir esses atributos. A classe utiliza anotações do Jakarta Persistence para indicar que é uma entidade, uma tabela, uma chave primária e colunas do banco de dados.```
+> A classe `Category` representa uma entidade de categoria no banco de dados. Ela possui os atributos id, name, createdAt e updatedAt, e métodos para acessar e definir esses atributos. A classe utiliza anotações do `Jakarta Persistence` para indicar que é uma entidade, uma tabela, uma chave primária e colunas do banco de dados.```
 
 # Comtrolador REST 
 
